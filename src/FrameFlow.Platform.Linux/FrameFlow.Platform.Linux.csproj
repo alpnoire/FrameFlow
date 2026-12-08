@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>FrameFlow.Platform.Linux</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrameFlow.Core\FrameFlow.Core.csproj" />
+    <InternalsVisibleTo Include="FrameFlow.Platform.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+<!--
+  FrameFlow.Cli: the "frameflow" command line. Converts files and watches folders without the tray app, with the same
+  engines, presets and settings. Published next to FrameFlow.exe as frameflow-cli.exe (one runtime for both); the installer
+  puts a "frameflow" shim on PATH (cli\frameflow.cmd).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>frameflow-cli</AssemblyName>
+    <RootNamespace>FrameFlow.Cli</RootNamespace>
+    <ApplicationIcon>..\FrameFlow.App\Assets\Icons\frameflow.ico</ApplicationIcon>
+    <!-- The Recycle Bin is IFileOperation, a COM interface (FrameFlow.Platform.Windows). -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FrameFlow.Core\FrameFlow.Core.csproj" />
+    <ProjectReference Include="..\FrameFlow.Engines\FrameFlow.Engines.csproj" />
+    <!-- "Replace the original" moves originals to the Recycle Bin / Trash (MoveToTrash), as the app does. -->
+    <ProjectReference Include="..\FrameFlow.Platform.Windows\FrameFlow.Platform.Windows.csproj" />
+    <ProjectReference Include="..\FrameFlow.Platform.Linux\FrameFlow.Platform.Linux.csproj" />
+    <ProjectReference Include="..\FrameFlow.Platform.MacOS\FrameFlow.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <!-- Error messages and built-in preset names, in English (the app's translation file). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\FrameFlow.App\Assets\i18n\en.json" LogicalName="FrameFlow.Cli.en.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FrameFlow.Cli.Tests" />
+  </ItemGroup>
+</Project>

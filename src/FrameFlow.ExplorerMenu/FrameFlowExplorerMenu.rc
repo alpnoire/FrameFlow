@@ -1,0 +1,40 @@
+// Version information of the Explorer context-menu DLL. build/build-explorer-menu.ps1 passes the app version as
+// FRAMEFLOW_VERSION_MAJOR/MINOR/PATCH and FRAMEFLOW_VERSION_TEXT.
+
+#include <winver.h>
+
+#ifndef FRAMEFLOW_VERSION_MAJOR
+#define FRAMEFLOW_VERSION_MAJOR 0
+#define FRAMEFLOW_VERSION_MINOR 0
+#define FRAMEFLOW_VERSION_PATCH 0
+#define FRAMEFLOW_VERSION_TEXT "0.0.0"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION FRAMEFLOW_VERSION_MAJOR, FRAMEFLOW_VERSION_MINOR, FRAMEFLOW_VERSION_PATCH, 0
+PRODUCTVERSION FRAMEFLOW_VERSION_MAJOR, FRAMEFLOW_VERSION_MINOR, FRAMEFLOW_VERSION_PATCH, 0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "FrameFlow contributors"
+            VALUE "FileDescription", "FrameFlow File Explorer context menu"
+            VALUE "FileVersion", FRAMEFLOW_VERSION_TEXT
+            VALUE "InternalName", "FrameFlowExplorerMenu"
+            VALUE "LegalCopyright", "Copyright (c) FrameFlow contributors. MIT License."
+            VALUE "OriginalFilename", "FrameFlowExplorerMenu.dll"
+            VALUE "ProductName", "FrameFlow"
+            VALUE "ProductVersion", FRAMEFLOW_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

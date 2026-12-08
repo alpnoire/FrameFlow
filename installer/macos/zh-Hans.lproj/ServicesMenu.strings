@@ -1,2 +1,2 @@
-/* Finder's right-click menu: the title of Filee's service (NSServices in Info.plist). */
-"Convert with Filee" = "用 Filee 转换";
+/* Finder's right-click menu: the title of FrameFlow's service (NSServices in Info.plist). */
+"Convert with FrameFlow" = "用 FrameFlow 转换";
