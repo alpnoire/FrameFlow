@@ -16,11 +16,11 @@
 
     <Version>1.0.0</Version>
     <Product>FrameFlow</Product>
-    <Authors>Arslan Siddique and Filee contributors</Authors>
+    <Authors>Arslan Siddique</Authors>
     <Copyright>Copyright (c) Filee contributors; FrameFlow modifications (c) 2026 Arslan Siddique</Copyright>
 
     <!-- Single source of truth for the GitHub repository (used by the updater and the About page). -->
-    <FileeRepositoryUrl>https://github.com/KnifeLemon/Filee</FileeRepositoryUrl>
+    <FileeRepositoryUrl>https://github.com/alpnoire/FrameFlow</FileeRepositoryUrl>
     <RepositoryUrl>$(FileeRepositoryUrl)</RepositoryUrl>
 
     <!-- What an official build (-p:FileeRelease=true) checks before it installs an update (UpdateService).
