@@ -14,10 +14,10 @@
          parameters of a member is fine (CS1573). -->
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
 
-    <Version>2.6.0</Version>
-    <Product>Filee</Product>
-    <Authors>Filee contributors</Authors>
-    <Copyright>Copyright (c) Filee contributors</Copyright>
+    <Version>1.0.0</Version>
+    <Product>FrameFlow</Product>
+    <Authors>Arslan Siddique and Filee contributors</Authors>
+    <Copyright>Copyright (c) Filee contributors; FrameFlow modifications (c) 2026 Arslan Siddique</Copyright>
 
     <!-- Single source of truth for the GitHub repository (used by the updater and the About page). -->
     <FileeRepositoryUrl>https://github.com/KnifeLemon/Filee</FileeRepositoryUrl>

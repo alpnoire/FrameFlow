@@ -8,15 +8,16 @@
     <Style Selector="Border#DropZone">
       <Setter Property="Transitions">
         <Transitions>
-          <BrushTransition Property="Background" Duration="0:0:0.2" />
-          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3" Easing="BackEaseOut" />
+          <BrushTransition Property="Background" Duration="0:0:0.18" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut" />
         </Transitions>
       </Setter>
     </Style>
     <Style Selector="Border#DropZone.over">
       <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-      <Setter Property="RenderTransform" Value="scale(1.015)" />
+      <Setter Property="RenderTransform" Value="scale(1.01)" />
     </Style>
     <!-- The card the user selected: its outline in the accent colour; the Delete key takes it out of the queue. -->
     <Style Selector="Border.queue-card">
@@ -37,6 +38,37 @@
 
   <StackPanel Spacing="22">
     <TextBlock Classes="h1" Text="{DynamicResource home.title}" />
+
+    <!-- FrameFlow identity panel: a clear entry point before the quick-convert drop zone. -->
+    <Border Classes="card" Padding="22" CornerRadius="{DynamicResource SoftRadiusLarge}">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="8" VerticalAlignment="Center">
+          <TextBlock Classes="caption" Foreground="{DynamicResource AccentStrongBrush}" FontWeight="Bold"
+                     Text="FRAMEFLOW  /  LOCAL WORKSPACE" />
+          <TextBlock FontSize="25" FontWeight="SemiBold" Text="Move files forward." />
+          <TextBlock Classes="muted" TextWrapping="Wrap" MaxWidth="560"
+                     Text="Convert, optimize and organize files directly on this PC. Your files stay on your device." />
+          <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,5,0,0">
+            <Border Classes="badge ok" Padding="10,5">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="12" Height="12" Data="{StaticResource Icon.Check}" Foreground="{DynamicResource SuccessBrush}" />
+                <TextBlock FontSize="11" FontWeight="SemiBold" Text="LOCAL PROCESSING" />
+              </StackPanel>
+            </Border>
+            <Border Classes="badge" Padding="10,5">
+              <TextBlock FontSize="11" FontWeight="SemiBold" Text="CTRL + DRAG" />
+            </Border>
+          </StackPanel>
+        </StackPanel>
+        <Border Grid.Column="1" Width="104" Height="104" CornerRadius="28"
+                Background="{DynamicResource AccentFaintBrush}" BorderBrush="{DynamicResource AccentSoftBrush}" BorderThickness="1"
+                VerticalAlignment="Center" Margin="20,0,4,0">
+          <Image Source="avares://FrameFlow/Assets/Icons/filee.png" Width="76" Height="76"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </Grid>
+    </Border>
+
 
     <!-- macOS without Accessibility permission: the drag gesture can't work yet. Gone once it is given. -->
     <Border IsVisible="{Binding NeedsAccessibility}" Background="{DynamicResource AccentFaintBrush}"
@@ -64,7 +96,7 @@
     </Border>
 
     <!-- Drop zone: files dropped here open the donut toolbar at the cursor. Double-click opens file selector. -->
-    <Border x:Name="DropZone" DragDrop.AllowDrop="True" MinHeight="220"
+    <Border x:Name="DropZone" DragDrop.AllowDrop="True" MinHeight="238"
             Cursor="Hand" ToolTip.Tip="{DynamicResource home.drop_select}"
             Background="{DynamicResource AccentFaintBrush}" BorderBrush="{DynamicResource AccentSoftBrush}"
             BorderThickness="2" CornerRadius="{DynamicResource SoftRadiusLarge}" Padding="24">
@@ -75,6 +107,13 @@
         <TextBlock Classes="h2" HorizontalAlignment="Center" Text="{DynamicResource home.drop_title}" />
         <TextBlock Classes="muted" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="460"
                    Text="{Binding DropHint}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="7" Margin="0,4,0,0">
+          <Border Classes="badge" Padding="9,4"><TextBlock FontSize="11" FontWeight="SemiBold" Text="PDF" /></Border>
+          <Border Classes="badge" Padding="9,4"><TextBlock FontSize="11" FontWeight="SemiBold" Text="JPG" /></Border>
+          <Border Classes="badge" Padding="9,4"><TextBlock FontSize="11" FontWeight="SemiBold" Text="PNG" /></Border>
+          <Border Classes="badge" Padding="9,4"><TextBlock FontSize="11" FontWeight="SemiBold" Text="WEBP" /></Border>
+        </StackPanel>
+
       </StackPanel>
     </Border>
 

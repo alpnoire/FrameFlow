@@ -140,10 +140,10 @@ public sealed partial class DonutMenu : Control
         AvaloniaProperty.Register<DonutMenu, IBrush?>(nameof(DangerBrush), Brushes.IndianRed);
 
     /// <summary>Gap between slices in pixels (keeps the donut "full" while separating slices).</summary>
-    private const double GapPixels = 3;
-    private const double PopOut = 7;
-    private const double OpenDuration = 0.30;
-    private const double OpenStagger = 0.012;
+    private const double GapPixels = 7;
+    private const double PopOut = 8;
+    private const double OpenDuration = 0.36;
+    private const double OpenStagger = 0.014;
     private double[] _closeFrom = [];
     private const double DragStartDistance = 5;
 
@@ -721,7 +721,7 @@ public sealed partial class DonutMenu : Control
         /// </summary>
         private const double MaxStep = 1 / 120.0;
 
-        public bool Step(double target, double dt, double stiffness = 320, double damping = 20)
+        public bool Step(double target, double dt, double stiffness = 320, double damping = 25)
         {
             var steps = Math.Max(1, (int)Math.Ceiling(dt / MaxStep));
             var h = dt / steps;
@@ -910,7 +910,7 @@ public sealed partial class DonutMenu : Control
                     var t = Math.Clamp((_openClock - delay) / (_closing ? 0.14 : OpenDuration), 0, 1);
                     _open[i] = _closing
                         ? (i < _closeFrom.Length ? _closeFrom[i] : 1) * (1 - EaseInCubic(t))
-                        : EaseOutBack(t);
+                        : EaseOutCubic(t);
                     done &= t >= 1;
                 }
                 if (done)
@@ -937,12 +937,8 @@ public sealed partial class DonutMenu : Control
         callback?.Invoke();
     }
 
-    private static double EaseOutBack(double t)
-    {
-        const double c1 = 0.8;
-        const double c3 = c1 + 1;
-        return 1 + c3 * Math.Pow(t - 1, 3) + c1 * Math.Pow(t - 1, 2);
-    }
+    // A smooth, confident settle: no elastic overshoot or sudden bounce.
+    private static double EaseOutCubic(double t) => 1 - Math.Pow(1 - t, 3);
 
     private static double EaseInCubic(double t) => t * t * t;
 
@@ -983,6 +979,10 @@ public sealed partial class DonutMenu : Control
     private void RenderRing(DrawingContext context, Point center, double r1, double r2, int n, Typeface typeface, Typeface typefaceRegular)
     {
         DrawSoftShadow(context, center, r2);
+        // A quiet track remains visible in the wider gaps, making the segments read as
+        // separate controls arranged on one deliberate orbit rather than a pie chart.
+        if (n > 1)
+            context.DrawGeometry(WithOpacity(SliceBorderBrush, 0.13), null, CreateRing(center, r1, r2));
 
         if (n == 0)
         {
@@ -1014,14 +1014,17 @@ public sealed partial class DonutMenu : Control
                 continue;
             var offset = DonutGeometry.PointAt(new Point(0, 0), hover * PopOut, mid);
 
-            // Open animation: scale up from the centre with a small twist.
-            var scale = 0.78 + 0.22 * open;
-            var rotate = (1 - Math.Min(open, 1)) * -0.12;
+            // Orbit reveal: each segment travels out from the hub on its own radial lane.
+            // The small tangential turn gives the menu a new, deliberate unfolding motion.
+            var progress = Math.Clamp(open, 0, 1);
+            var scale = 0.64 + 0.36 * progress;
+            var rotate = (1 - progress) * (mid >= 0 ? 0.34 : -0.34);
+            var radial = DonutGeometry.PointAt(new Point(0, 0), (1 - progress) * 24, mid);
             var transform =
                 Matrix.CreateTranslation(-center.X, -center.Y) *
                 Matrix.CreateRotation(rotate) *
                 Matrix.CreateScale(scale * (1 + hover * 0.025), scale * (1 + hover * 0.025)) *
-                Matrix.CreateTranslation(center.X + offset.X, center.Y + offset.Y) *
+                Matrix.CreateTranslation(center.X + offset.X + radial.X, center.Y + offset.Y + radial.Y) *
                 SliceFlipTransform(false, i);
 
             using (context.PushTransform(transform))
@@ -1050,11 +1053,13 @@ public sealed partial class DonutMenu : Control
                 if (SliceFlipWidth(true, i) == 0 || slice.Open <= 0.001)
                     continue;
                 var offset = DonutGeometry.PointAt(new Point(0, 0), slice.Hover * PopOut, slice.Mid);
-                var scale = 0.78 + 0.22 * slice.Open;
-                var rotate = (1 - Math.Min(slice.Open, 1)) * -0.12;
+                var progress = Math.Clamp(slice.Open, 0, 1);
+                var scale = 0.64 + 0.36 * progress;
+                var rotate = (1 - progress) * 0.34;
+                var radial = DonutGeometry.PointAt(new Point(0, 0), (1 - progress) * 24, slice.Mid);
                 var transform = Matrix.CreateTranslation(-center.X, -center.Y) * Matrix.CreateRotation(rotate) *
                                 Matrix.CreateScale(scale * (1 + slice.Hover * 0.025), scale * (1 + slice.Hover * 0.025)) *
-                                Matrix.CreateTranslation(center.X + offset.X, center.Y + offset.Y) *
+                                Matrix.CreateTranslation(center.X + offset.X + radial.X, center.Y + offset.Y + radial.Y) *
                                 SliceFlipTransform(true, i);
                 using (context.PushTransform(transform))
                 using (context.PushOpacity(Math.Clamp(slice.Open, 0, 1) * (slice.Dimmed ? 0.3 : 1)))
@@ -1097,7 +1102,9 @@ public sealed partial class DonutMenu : Control
         var pulse = 1 + _centerPulse.Value * 0.06;
         var radius = (r1 - 6) * pulse;
         var cancelHot = _externalCenterHot;
+        context.DrawEllipse(WithOpacity(AccentBrush, 0.055), null, center, radius + 5, radius + 5);
         context.DrawEllipse(CenterBrush, BorderPen(), center, radius, radius);
+        context.DrawEllipse(null, new Pen(WithOpacity(AccentBrush, 0.20), 1), center, Math.Max(1, radius - 4), Math.Max(1, radius - 4));
         // #1446: a file over the centre would cancel; the system's ⊘ cursor alone was easy to miss.
         var cancel = CancelAmount;
         if (cancel > 0)
