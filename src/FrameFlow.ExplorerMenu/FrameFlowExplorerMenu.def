@@ -1,0 +1,5 @@
+; Exports of the Explorer context-menu COM server (see FrameFlowExplorerMenu.c).
+LIBRARY FrameFlowExplorerMenu
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

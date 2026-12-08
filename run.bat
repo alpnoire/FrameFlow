@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "FILEE_DATA_DIR=%APPDATA%\FrameFlow"
+set "FRAMEFLOW_DATA_DIR=%APPDATA%\FrameFlow"
 cd /d "%~dp0"
 if not exist "publish\FrameFlow.exe" (
   echo FrameFlow has not been built yet.

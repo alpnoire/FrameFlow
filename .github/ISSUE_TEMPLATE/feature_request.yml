@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         > [!NOTE]
-        > A file type Filee can't open yet? Please use the **Format request** form instead.
+        > A file type FrameFlow can't open yet? Please use the **Format request** form instead.
   - type: markdown
     attributes:
       value: |
@@ -16,7 +16,7 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: What would you like Filee to do?
+      label: What would you like FrameFlow to do?
     validations:
       required: true
   - type: textarea

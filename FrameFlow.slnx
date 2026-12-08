@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrameFlow.Core/FrameFlow.Core.csproj" />
+    <Project Path="src/FrameFlow.Engines/FrameFlow.Engines.csproj" />
+    <Project Path="src/FrameFlow.Platform.Windows/FrameFlow.Platform.Windows.csproj" />
+    <Project Path="src/FrameFlow.Platform.Linux/FrameFlow.Platform.Linux.csproj" />
+    <Project Path="src/FrameFlow.Platform.MacOS/FrameFlow.Platform.MacOS.csproj" />
+    <Project Path="src/FrameFlow.App/FrameFlow.App.csproj" />
+    <Project Path="src/FrameFlow.Cli/FrameFlow.Cli.csproj" />
+    <Project Path="src/FrameFlow.Setup/FrameFlow.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FrameFlow.Core.Tests/FrameFlow.Core.Tests.csproj" />
+    <Project Path="tests/FrameFlow.Engines.Tests/FrameFlow.Engines.Tests.csproj" />
+    <Project Path="tests/FrameFlow.App.Tests/FrameFlow.App.Tests.csproj" />
+    <Project Path="tests/FrameFlow.Cli.Tests/FrameFlow.Cli.Tests.csproj" />
+    <Project Path="tests/FrameFlow.Platform.Tests/FrameFlow.Platform.Tests.csproj" />
+    <Project Path="tests/FrameFlow.Setup.Tests/FrameFlow.Setup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>
